@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="vert_succes">#4CAF50</color>
+    <color name="orange_proche">#FF9800</color>
+    <color name="rouge_erreur">#F44336</color>
+    <color name="gris_neutre">#9E9E9E</color>
+</resources>

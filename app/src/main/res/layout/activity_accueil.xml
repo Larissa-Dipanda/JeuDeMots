@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/fond2"
+    android:padding="20dp"
+    android:layout_alignParentBottom="true"
+    android:orientation="vertical"
+    tools:ignore="Overdraw">
+     <LinearLayout
+         android:id="@+id/exitLinearLayout"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:layout_alignParentEnd="true"
+         android:layout_marginTop="10dp"
+         android:layout_gravity="end"
+         tools:ignore="RtlHardcoded">
+
+          <Button
+              android:id="@+id/exit_btn"
+              android:layout_width="50dp"
+              android:layout_height="50dp"
+              android:background="@drawable/exit_icon1"
+              android:text="exit"
+              app:tint="@android:color/white"
+              tools:ignore="TextSizeCheck" />
+     </LinearLayout>
+<!--    logo think centré horizontalement, positionné vers le haut-->
+     <LinearLayout
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:layout_alignParentBottom="true"
+         android:layout_marginBottom="30dp"
+         android:orientation="vertical">
+
+          <ImageView
+              android:id="@+id/logoImageView"
+              android:layout_width="300dp"
+              android:layout_height="330dp"
+              android:layout_gravity="center"
+              android:layout_marginTop="100dp"
+              android:background="@drawable/brain4"
+              android:contentDescription="@string/logo_du_jeu_think1" />
+
+          <LinearLayout
+              android:layout_width="wrap_content"
+              android:layout_height="220dp"
+              android:layout_gravity="center"
+              android:clipToPadding="false"
+              android:orientation="vertical"
+              tools:ignore="VisualLintBounds">
+
+               <TextView
+                   android:id="@+id/titltTextView"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_gravity="center"
+                   android:layout_marginTop="40dp"
+                   android:fontFamily="@font/modern_serif"
+                   android:text="@string/w_i_s_e1"
+                   android:textColor="#FFFF"
+                   android:textSize="50sp"
+                   android:textStyle="bold" />
+
+               <Button
+                   android:id="@+id/startButton"
+                   android:layout_width="300dp"
+                   android:layout_height="wrap_content"
+                   android:layout_gravity="center"
+                   android:layout_marginTop="60dp"
+                   android:backgroundTint="#FFFF"
+                   android:gravity="center"
+                   android:text="@string/commencer1"
+                   android:textColor="#5a1679"
+                   android:textSize="25sp"
+                   android:textStyle="bold" />
+          </LinearLayout>
+
+     </LinearLayout>
+</RelativeLayout>

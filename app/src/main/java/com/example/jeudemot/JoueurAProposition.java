@@ -1,0 +1,268 @@
+package com.example.jeudemot;
+
+import android.annotation.SuppressLint;
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
+import java.util.Random;
+
+public class JoueurAProposition extends AppCompatActivity {
+    public char[] motCacheTabA;
+    protected char[] motCacheTab;
+    /*motCacheTab ici est le tableau qui sera mis à jour au fur et à mesure*/
+    protected boolean result = true;
+    protected int nbreLettres = 0;
+    protected String motSecret1;
+    protected int nbrEssais = 4, nbreLettresAttendues;
+    /*avec motSecret1 je vais recuperer le motSecret pour en faire une variable globale*/
+    protected String proposition;
+    protected String nom;
+    protected String genre;
+    public boolean motInitialiseA = false;// sera utiliser pour que la methode LettreVisible ne se realise pas 2 fois
+    private Button btnSoumettre, exit_btn;
+    private EditText editProposition;
+    private ImageView avatar;
+    private TextView nomJoueur, indiceMot, compteurLettres;
+    private char[] motCacheTabBackup;
+
+
+    @SuppressLint("SetTextI18n")
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_joueur_a_proposition);
+        //  initialisation du PackageContext()
+//       UnJoueurProposition packageContext = this;
+        //   initialisation des vues
+        editProposition = findViewById(R.id.propositionJoueur);
+        compteurLettres = findViewById(R.id.compteurDeLettres);
+        indiceMot = findViewById(R.id.indiceMot);
+        nomJoueur = findViewById(R.id.affichageNomJoueur);
+        btnSoumettre = findViewById(R.id.btnSoumettre);
+        exit_btn = findViewById(R.id.exit_btn);
+        avatar = findViewById(R.id.avatar);
+        /*Recuperation des donnees des 2 joueurs */
+        GameState game = GameState.getInstance();
+        String joueurANom = game.getJoeurAData().getStringExtra("nom");
+        String joueurAGenre = game.getJoeurAData().getStringExtra("genre");
+        String joueurAMotSecret = game.getJoeurAData().getStringExtra("motSecret");
+
+        String joueurBNom = game.getJoeurBData().getStringExtra("nom");
+        String joueurBGenre = game.getJoeurBData().getStringExtra("genre");
+        String joueurBMotSecret = game.getJoeurBData().getStringExtra("motSecret");
+
+        if (joueurBMotSecret != null) {//initialisation de la variable nbreLettresAttendues
+            nbreLettresAttendues = joueurBMotSecret.length();
+        } else {
+            nbreLettresAttendues = 7;//valeur par defaut
+        }
+        nomJoueur.setText(joueurANom);
+        compteurLettres.setText("0/" + nbreLettresAttendues);//histoire d'initialiser le compteur pour la vue
+        setupCompteurAvecCouleurs();
+
+        /*changement de l'image en fonction du genre*/
+        if (joueurAGenre != null && joueurAGenre.equalsIgnoreCase("homme")) {
+            avatar.setImageResource(R.drawable.boy_avatar_modified);
+        } else {
+            avatar.setImageResource(R.drawable.girl_avatar_modified);
+        }
+//        //       verifier si les données existent
+//        Intent intent1 = getIntent();
+//        if (intent1 != null){
+//            nom = intent1.getStringExtra("nom");
+//            genre =intent1.getStringExtra("genre");
+//            motSecret1 = intent1.getStringExtra("motSecret");
+//
+//            //           verifier que les données ne sont pas nulles
+//            if (nom != null && !nom.isEmpty()){
+//                nomJoueur.setText(nom);
+//            }else{
+//                nomJoueur.setText("Joueur");
+//            }
+////           stocker motSecret pour utilisation ultérieur
+//            this.motSecret1 = motSecret1;
+//        }
+        /*construction du guide de mot au joueur*/
+        if (!motInitialiseA) {
+            nbreLettres = joueurBMotSecret.length();
+            motCacheTab = new char[nbreLettres];
+            motCacheTabA = motCacheTab;
+            for (int i = 0; i < nbreLettres; i++) {
+                motCacheTab[i] = '_';
+            }
+            if (nbrEssais == 4) {
+                motCacheTab = lettreVisible(joueurBMotSecret);
+                /*construction de la phrase à afficher*/
+                StringBuilder phrase = new StringBuilder("le mot a " + nbreLettres + " lettres : ");
+                for (char c : motCacheTab) {
+                    phrase.append(c).append(" ");
+                }
+                indiceMot.setText(phrase.toString());
+                motInitialiseA = true;
+            }
+        }
+        //        action sur les boutons
+        exit_btn.setOnClickListener(v -> {
+            finishAffinity();
+            //                finishActivity(); ferme toutes les activités et sprt de l'application
+        });
+        btnSoumettre.setOnClickListener(v -> sauvegarderEtcontinuer());
+    }
+
+    private void sauvegarderEtcontinuer() {
+        /*recuperation de la proposition puis test*/
+        proposition = editProposition.getText().toString().trim().toLowerCase();
+        Intent resultIntent = new Intent(JoueurAProposition.this, Joueur.class);
+        resultIntent.putExtra("proposition", proposition);
+        setResult(RESULT_OK, resultIntent);
+        //configuration du compteur de lettres avec changement de couleurs
+        setupCompteurAvecCouleurs();
+        Log.d("DEBUG", "=== DEBUT SAUVEGARDE ====");
+        Log.d("DEBUG", "Proposition saisie '" + proposition + "'");
+        Log.d("DEBUG", "Mot secret: '" + motSecret1 + "'");
+        Log.d("DEBUG", "Essais restants avant: " + nbrEssais);
+        if (proposition.isEmpty()) {
+            Toast.makeText(this, "Veuillez entrer votre proposition", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private char[] lettreVisible(String motSecret) {
+        char[] motSecretTab = motSecret.toCharArray();
+        int indexAleatoire = new Random().nextInt(nbreLettres);
+        for (int i = 0; i < nbreLettres; i++) {
+            motCacheTab[i] = (i == indexAleatoire) ? motSecretTab[i] : '_';
+        }
+        return motCacheTab;
+    }
+
+    private boolean comparaison(String motSecret, String proposition) {
+        motCacheTabBackup = motCacheTab.clone();
+        //deboggage des valeurs
+        Log.d("DEBUG", "=== DEBUT COMPARAISON ===");
+        Log.d("DEBUG", "Mot secret: '" + motSecret + "'(longueur: " + motSecret.length() + ")");
+        Log.d("DEBUG", "Proposition: '" + proposition + "'(longueur: " + proposition.length() + ")");
+        //nettoyer les chaines
+        String motSecretClean = motSecret.trim().toLowerCase();
+        String propositionClean = proposition.trim().toLowerCase();
+        Log.d("DEBUG", "Mot secret nettoyé: '" + motSecretClean + "'");
+        Log.d("DEBUG", "Proposition nettoyé: '" + propositionClean + "'");
+        if (motSecretClean.equalsIgnoreCase(propositionClean)) {
+            Log.d("DEBUG", "VICTOIRE DIRECTE !");
+            result = true;
+        }
+        if (motSecret.length() != proposition.length()) {
+            Log.d("DEBUG", "Longueurs différentes - échec");
+            motCacheTab = motCacheTabBackup;//pour conserver MOtCacheTab si la taille de la proposition n'est pas corecte
+            motInitialiseA = true;
+            Toast.makeText(this, "La taille votre proposition n'est pas correcte", Toast.LENGTH_SHORT).show();
+            return result = false;
+        }
+        char[] motSecretTab = motSecretClean.toCharArray();
+        char[] propositionTab = propositionClean.toCharArray();
+        Log.d("DEBUG", "Etat actuel de motCacheTab: " + new String(motCacheTab));
+        /*Mise à jour progressive: revelation des lettres correctement placées*/
+        for (int i = 0; i < nbreLettres; i++) {
+            if (motSecretTab[i] == propositionTab[i]) {
+                Log.d("DEBUG", "Lettre " + i + " correcte: " + motSecretTab[i]);
+                /*seulement si la lettre est bonne*/
+                motCacheTab[i] = motSecretTab[i];
+            } else {
+                Log.d("DEBUG", "Lettre " + i + " incorrecte:ettendue = " + motSecretTab[i]);
+                //            ne rien faire si les lettres ne correspondent pas
+            }
+        }
+        Log.d("DEBUG", "Nouveau motCacheTab: " + new String(motCacheTab));
+        //        verifier si le mot est complet
+        boolean motComplet = true;
+        for (int i = 0; i < motCacheTab.length; i++) {
+            if (motCacheTab[i] == '_') {
+                motComplet = false;
+                Log.d("DEBUG", "Position " + i + " encore cachée");
+            }
+        }
+        Log.d("DEBUG", "Mot complet: " + motComplet);
+        Log.d("DEBUG", "=== FIN COMPARAISON ===");
+        return motComplet;
+    }
+
+    @SuppressLint("SetTextI18n")
+    private void setupCompteurAvecCouleurs() {
+        editProposition.addTextChangedListener(new TextWatcher() {//ici j#ecoute si le joueur saisit pour agir
+            @SuppressLint("SetTextI18n")
+            @Override
+            public void afterTextChanged(Editable s) {
+                String textActuel = s.toString();
+                int nbreLettres = textActuel.length();
+                //mise à jour du compteur
+                compteurLettres.setText(nbreLettres + "/" + nbreLettresAttendues);
+                //changement de couleurs selon le nombre des lettres
+                int couleur = obtenirCouleurSelon(nbreLettres);
+                compteurLettres.setTextColor(couleur);
+                //animation pour attirer l'attention
+                animerCompteur();
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                //ne rien faire avant le changement
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                //rien à faire pendant le changement
+            }
+        });
+        //initialisation du compteur de lettres
+        compteurLettres.setText("0/" + nbreLettresAttendues);
+        compteurLettres.setTextColor(ContextCompat.getColor(this, R.color.gris_neutre));
+    }
+
+    private int obtenirCouleurSelon(int nbreLettres) {
+        if (nbreLettres == nbreLettresAttendues) {
+            //parfait - vert
+            return ContextCompat.getColor(this, R.color.vert_succes);
+        } else if (nbreLettres == nbreLettresAttendues - 1 || nbreLettres == nbreLettresAttendues - 2) {
+            // presque juste - orange
+            return ContextCompat.getColor(this, R.color.orange_proche);
+        } else if (nbreLettres > nbreLettresAttendues || nbreLettres < (nbreLettresAttendues - 2)) {
+            // trop grand nbre de lettres ou trop petit - rouge
+            return ContextCompat.getColor(this, R.color.rouge_erreur);
+        } else {
+            // Neutre - gris
+            return ContextCompat.getColor(this, R.color.gris_neutre);
+        }
+    }
+
+    private void animerCompteur() {
+        //1-on recupere l'animateur de la vue compteurLettres
+        compteurLettres.animate()
+                //2-agrandissement(effet pulse)
+                .scaleX(1.1f)//agrandit horizontalement à 110% de la taille normale
+                .scaleY(1.1f)//agrandit verticalement à 110% de la taille normale
+                .setDuration(100)//cette transformation dure 100 millisecondes
+                //3- retour à la taille normale
+                .withEndAction(new Runnable() {// quand la premiere action se termine fait...
+                    @Override
+                    public void run() {
+                        compteurLettres.animate()
+                                .scaleX(1.0f)// retourne à 100% horizontalement
+                                .scaleY(1.0f)// retourne à 100% horizontalement
+                                .setDuration(100)//cette transformation dure 100 millisecondes
+                                .start();// on demarre l'animation
+                    }
+                })
+                .start();// on demarre la première animation
+    }
+}
+

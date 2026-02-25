@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fond2"
+    android:padding="24dp">
+<!--    logo think centré horizontalement, positionné vers le haut-->
+
+     <ImageView
+         android:id="@+id/logoImageView"
+         android:layout_width="2000dp"
+         android:layout_height="330dp"
+         android:layout_alignParentTop="true"
+         android:background="@drawable/brain4"
+         android:layout_marginTop="90dp"
+         android:contentDescription="Logo du jeu THINK"/>
+
+     <TextView
+         android:id="@+id/titltTextView"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:layout_below="@+id/logoImageView"
+         android:layout_centerHorizontal="true"
+         android:text="W_I_S_E"
+         android:fontFamily="@font/Loscarlo"
+         android:textColor="#FFFF"
+         android:textSize="50sp"
+         android:textStyle="bold" />
+
+     <Button
+         android:id="@+id/startButton"
+         android:layout_width="300dp"
+         android:layout_height="wrap_content"
+         android:layout_below="@+id/titltTextView"
+         android:layout_alignParentBottom="true"
+         android:layout_centerHorizontal="true"
+         android:layout_marginTop="55dp"
+         android:layout_marginBottom="60dp"
+         android:backgroundTint="#FFFF"
+         android:padding="12dp"
+         android:textStyle="bold"
+         android:text="COMMENCER"
+         android:textColor="#5a1679"
+         android:textSize="20sp" />
+
+
+
+</RelativeLayout>

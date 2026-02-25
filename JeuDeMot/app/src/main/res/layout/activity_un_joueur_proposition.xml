@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0C0420"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:id="@+id/pageLinearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+        <!--        Header avec icone settings-->
+        <RelativeLayout
+            android:id="@+id/titleRelativeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="32dp"
+            android:clipChildren="false">
+
+            <TextView
+                android:id="@+id/solo"
+                android:layout_width="130dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/melting_town"
+                android:gravity="center"
+                android:text="@string/solo2"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/nomJoueur"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="120dp"
+                android:fontFamily="@font/hillside_calligraphy_personal_use_only"
+                android:gravity="center"
+                android:text="@string/chica5"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/previous_btn"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="300dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="19dp"
+                android:layout_toStartOf="@+id/exit_btn"
+                android:background="@drawable/previous_arrow"
+                app:tint="@android:color/white"
+                tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+            <Button
+                android:id="@+id/exit_btn"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="3dp"
+                android:background="@drawable/exit_icon"
+                app:tint="@android:color/white"
+                tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/fondRelativeLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="230dp"
+            android:layout_marginBottom="24dp"
+            android:elevation="8dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clipChildren="false">
+            <ImageView
+                android:id="@+id/fondImageView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:src="@drawable/back3"
+                android:contentDescription="@string/fond"/>
+
+            <LinearLayout
+                android:id="@+id/joeurLinearLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:clipChildren="false">
+
+                <FrameLayout
+                    android:id="@+id/joueurFrameLayout"
+                    android:layout_width="170dp"
+                    android:layout_height="170dp"
+                    android:layout_marginTop="250dp"
+                    android:layout_marginEnd="4dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false">
+                    <ImageView
+                        android:id="@+id/avatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/girl_avatar_modified"
+                        android:scaleType="fitCenter"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/avatar"/>
+                </FrameLayout>
+            </LinearLayout>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/propositionLinearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="100dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/indiceMot"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/edittextborder"
+                android:text="@string/le_mot_a_7_lettres3"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp">
+
+                <EditText
+                    android:id="@+id/propositionJoueur"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:autofillHints=""
+                    android:background="@drawable/edittextborder"
+                    android:hint="@string/entrez_votre_proposition5"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColorHint="@color/cardview_light_background"
+                    android:textStyle="bold"
+                    tools:ignore="TouchTargetSizeCheck,VisualLintTextFieldSize" />
+
+                <TextView
+                    android:id="@+id/compteurDeLettres"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="21dp"
+                    android:text=""
+                    android:layout_marginTop="5dp"
+                    android:textColor="@color/gris_neutre"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"/>
+
+            </RelativeLayout>
+
+            <Button
+                android:id="@+id/btnSoumettre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="35dp"
+                android:gravity="center"
+                android:text="@string/soumettre4"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:ignore="VisualLintButtonSize" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

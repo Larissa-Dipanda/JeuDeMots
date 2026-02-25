@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="#0C0420"
+    tools:ignore="Overdraw,UnusedResources">
+    <RelativeLayout
+        android:id="@+id/pageRelativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="12dp"
+        android:clipChildren="false">
+
+    <TextView
+        android:id="@+id/duelTextView"
+        android:layout_width="150dp"
+        android:layout_height="match_parent"
+        android:textColor="#FFFFFF"
+        android:gravity="start"
+        android:paddingStart="15dp"
+        android:text="@string/duel"
+        android:inputType="text"
+        android:fontFamily="@font/melting_town"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        tools:ignore="RtlHardcoded,RtlSymmetry,TextViewEdits" />
+
+        <Button
+            android:id="@+id/exit_btn"
+            android:layout_width="40dp"
+            android:layout_height="30dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="3dp"
+            android:background="@drawable/exit_icon"
+            app:tint="@android:color/white"
+            tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+    </RelativeLayout>
+    <LinearLayout
+        android:id="@+id/winnerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/win">
+        <LinearLayout
+            android:id="@+id/nomWinnerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            tools:ignore="UselessParent">
+            <TextView
+                android:id="@+id/nomWinnerTextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/chica"
+                android:inputType="text"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                android:gravity="center"
+                android:textSize="60sp"
+                android:fontFamily="@font/hillside_calligraphy_personal_use_only"
+                tools:ignore="TextViewEdits" />
+
+            <ImageView
+                android:id="@+id/avatar"
+                android:layout_width="300dp"
+                android:layout_height="200dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="50dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/image_du_joueur"
+                android:src="@drawable/girl_avatar_modified"
+                tools:ignore="ImageContrastCheck" />
+
+            <ImageView
+                android:id="@+id/wintextTextView"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/texte_gagnant"
+                android:scaleType="fitCenter"
+                android:src="@drawable/win_text"
+                tools:ignore="ImageContrastCheck" />
+
+            <LinearLayout
+                android:id="@+id/btns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/btnRejouer"
+                    android:layout_width="180dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rejouer"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginStart="15dp"
+                    android:textSize="20sp"
+                    android:layout_gravity="center"
+                    android:textStyle="bold"
+                    tools:ignore="ButtonStyle" />
+                <Button
+                    android:id="@+id/btnMenu"
+                    android:layout_width="180dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:text="@string/menu"
+                    android:backgroundTint="#FFFF"
+                    android:textColor="#0c0c0c"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:ignore="ButtonStyle,RtlHardcoded" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

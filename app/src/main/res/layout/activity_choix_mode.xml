@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="100dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#0c0c0c"
+    android:padding="24dp"
+    tools:ignore="Overdraw">
+
+    <RelativeLayout
+        android:id="@+id/exitLinearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginEnd="2dp"
+        android:layout_marginStart="2dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/previous_btn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:background="@drawable/previous_arrow"
+            android:text="previous"
+            app:tint="@android:color/white"
+            tools:ignore="ButtonStyle,TouchTargetSizeCheck,TextContrastCheck" />
+
+        <Button
+            android:id="@+id/exit_btn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:background="@drawable/exit_icon1"
+            android:text="exit"
+            app:tint="@android:color/white"
+            tools:ignore="ButtonStyle,TouchTargetSizeCheck,TextContrastCheck,VisualLintBounds" />
+    </RelativeLayout>
+<!--    citation -->
+
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="386dp"
+        android:layout_height="343dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="2dp"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/back5"
+        android:gravity="center"
+        android:orientation="vertical"
+        tools:ignore="TextSizeCheck">
+
+        <TextView
+            android:id="@+id/citationtTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/hillside_calligraphy_personal_use_only"
+            android:gravity="center"
+            android:text="@string/chaque_mot_est_une_cl_qui_ouvre_l_esprit"
+            android:textColor="#FFFF"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentTop="false"
+        android:layout_marginTop="300dp"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/btnUnJoueur"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FFFF"
+            android:text="@string/jouer_en_solo"
+            android:textColor="#0c0c0c"
+            android:layout_marginTop="150dp"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintButtonSize"/>
+
+        <Button
+            android:id="@+id/btnDeuxJoueurs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FFFF"
+            android:text="@string/jouer_deux"
+            android:textColor="#0c0c0c"
+            android:layout_marginTop="40dp"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            tools:ignore="VisualLintButtonSize" />
+
+    </LinearLayout>
+
+</RelativeLayout>

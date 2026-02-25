@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0C0420"
+    android:clipChildren="false">
+
+    <LinearLayout
+        android:id="@+id/titleLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+        <!--        Header avec icone settings-->
+        <RelativeLayout
+            android:id="@+id/titleRelativeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="32dp"
+            android:clipChildren="false">
+
+            <TextView
+                android:id="@+id/titleTextView"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFFFF"
+                android:gravity="start"
+                android:paddingStart="15dp"
+                android:text="@string/joueur_aa"
+                android:fontFamily="@font/modern_serif"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                tools:ignore="RtlHardcoded,RtlSymmetry" />
+            <Button
+                android:id="@+id/previous_btn"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="290dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="29dp"
+                android:layout_toStartOf="@+id/exit_btn"
+                android:background="@drawable/previous_arrow"
+                app:tint="@android:color/white"
+                tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+            <Button
+                android:id="@+id/exit_btn"
+                android:layout_width="40dp"
+                android:layout_height="30dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/exit_icon"
+                app:tint="@android:color/white"
+                tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/fondRelativeLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="230dp"
+            android:layout_marginBottom="24dp"
+            android:elevation="8dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:clipChildren="false">
+            <ImageView
+                android:id="@+id/fondImageView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:src="@drawable/back3"
+                android:contentDescription="@string/fond"/>
+
+            <LinearLayout
+                android:id="@+id/joeursLinearLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:clipChildren="false">
+
+                <FrameLayout
+                    android:id="@+id/joueursFrameLayout"
+                    android:layout_width="220dp"
+                    android:layout_height="230dp"
+                    android:layout_marginTop="250dp"
+                    android:layout_marginEnd="4dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    tools:ignore="UselessParent">
+
+                    <ImageView
+                        android:id="@+id/avatar"
+                        android:layout_width="146dp"
+                        android:layout_height="146dp"
+                        android:layout_gravity="start"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/girl_avatar_modified"
+                        tools:ignore="RtlHardcoded"
+                        android:contentDescription="@string/image_du_joueur"/>
+
+                    <ImageView
+                        android:id="@+id/avatar2"
+                        android:layout_width="140dp"
+                        android:layout_height="183dp"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="25dp"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/boy_avatar1"
+                        tools:ignore="RtlHardcoded"
+                        android:contentDescription="@string/image_du_joueur"/>
+                </FrameLayout>
+            </LinearLayout>
+        </RelativeLayout>
+        <LinearLayout
+            android:id="@+id/editTextsLinearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="80dp"
+            android:orientation="vertical"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <EditText
+                android:id="@+id/nomJoueur"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:autofillHints=""
+                android:background="@drawable/edittextborder"
+                android:hint="@string/quel_est_votre_nom"
+                android:inputType="text"
+                android:textColorHint="#FFFFFF"
+                android:textStyle="bold"
+                tools:ignore="TouchTargetSizeCheck,VisualLintTextFieldSize" />
+
+            <RadioGroup
+                android:id="@+id/genreJoueur"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/edittextborder"
+                android:orientation="horizontal"
+                android:textColorHint="#FFFFFF"
+                android:textStyle="bold">
+
+                <RadioButton
+                    android:id="@+id/btnHomme"
+                    android:layout_width="150dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="start"
+                    android:layout_marginEnd="20dp"
+                    android:text="@string/homme"
+                    android:textColor="#FFFFFF"
+                    tools:ignore="RtlHardcoded,TouchTargetSizeCheck" />
+
+                <RadioButton
+                    android:id="@+id/btnFemme"
+                    android:layout_width="150dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="start"
+                    android:layout_marginEnd="20dp"
+                    android:text="@string/femme"
+                    android:textColor="#FFFFFF"
+                    tools:ignore="RtlHardcoded,TouchTargetSizeCheck" />
+            </RadioGroup>
+
+            <EditText
+                android:id="@+id/motSecret"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="20dp"
+                android:autofillHints=""
+                android:background="@drawable/edittextborder"
+                android:hint="@string/entrez_le_mot_secret"
+                android:inputType="text"
+                android:textColorHint="#FFFFFF"
+                android:textStyle="bold"
+                tools:ignore="TouchTargetSizeCheck,VisualLintTextFieldSize" />
+            <Button
+                android:id="@+id/btnEnregistrer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/enregister"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginTop="40dp"
+                tools:ignore="VisualLintButtonSize" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
